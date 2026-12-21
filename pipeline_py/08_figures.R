@@ -185,12 +185,12 @@ write_table <- function(df, path, sheet, title, notes = character(), int_cols = 
   openxlsx2::wb_save(wb, path, overwrite = TRUE)
   log_msg("saved", path, "|", paste(sapply(blocks, nrow), collapse = " and "), "rows")
 }
-# Supplementary tables, named as the paper cites them, in order of first citation: Tables S1 and S2 are inside Additional file 1,
-# the others are one additional file each.
-SUPP_TABLE_NAME <- c(supp_table_qc.xlsx = "Table S1", supp_table_composition.xlsx = "Additional file 2",
-                     supp_table_de_sle.xlsx = "Additional file 3", supp_table_de_sjd.xlsx = "Additional file 4",
-                     supp_table_sle_vs_sjd.xlsx = "Additional file 5", supp_table_gsea.xlsx = "Additional file 6",
-                     supp_table_cohort_pairs.xlsx = "Table S2")
+# Supplementary tables, named as the paper cites them, in order of first citation: Supplementary Tables S1 and S2 are inside the
+# Supplementary Information, the others are one Supplementary Data file each.
+SUPP_TABLE_NAME <- c(supp_table_qc.xlsx = "Supplementary Table S1", supp_table_composition.xlsx = "Supplementary Data 1",
+                     supp_table_de_sle.xlsx = "Supplementary Data 2", supp_table_de_sjd.xlsx = "Supplementary Data 3",
+                     supp_table_sle_vs_sjd.xlsx = "Supplementary Data 4", supp_table_gsea.xlsx = "Supplementary Data 5",
+                     supp_table_cohort_pairs.xlsx = "Supplementary Table S2")
 write_supp_table <- function(df, file, title, ...)
   write_table(df, file.path(SUPP_OUT, file), "Table", sprintf("%s. %s", SUPP_TABLE_NAME[[file]], title), ...)
 
@@ -310,7 +310,7 @@ gsea <- rbindlist(list(read_ct(file.path(DATA, "gsea_SLE_vs_control.tsv"))[, `:=
 # =============================================================================
 ACCESSION <- c("Perez" = "GEO GSE174188", "GSE135779_adult" = "GEO GSE135779 (adult arm)", "GSE253568" = "GEO GSE253568",
                "GSE316482" = "GEO GSE316482*", "HRA003613" = "GSA-Human HRA003613")
-# Reference: the publication's citation number (Vancouver), in order of first citation in the paper (Perez 2022,
+# Reference: the publication's citation number (Nature style), in order of first citation in the paper (Perez 2022,
 # Nehar-Belaid 2020, McDermott 2025, Xiang 2023): change them when the paper's citations change.
 # GSE316482 has no publication.
 REFERENCE <- c("Perez" = "7", "GSE135779_adult" = "13", "GSE253568" = "16", "GSE316482" = "GEO deposit only", "HRA003613" = "18")
@@ -324,7 +324,7 @@ tab <- rbind(tab, data.frame(`Repository/accession` = "Total", Disease = NA, Cas
 write_table(tab, file.path(TABLE_OUT, "table1.xlsx"), "Table 1", "Table 1. scRNA-seq datasets of the atlas",
             c("Cases and controls are donors. Cells are those of the atlas, after quality control and the removal of low-quality and platelet clusters.",
               "* Deposited counts include intronic reads, whereas the other datasets count exonic reads only."),
-            widths = c(36, 9, 8, 9, 14, 21, 17))  # no int_cols: no thousands separators, as in the paper's Table 1
+            int_cols = "Cells", widths = c(36, 9, 8, 9, 14, 21, 17))  # commas in the cell counts, as in the paper's Table 1
 
 # =============================================================================
 # Supplementary tables
